@@ -1,7 +1,5 @@
 
 
-cat > ~/ros2_ws/src/README.md <<'EOF'
-
 # Robotics-Image-Positional-Detection
 
  
