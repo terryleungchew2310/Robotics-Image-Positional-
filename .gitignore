@@ -1,0 +1,9 @@
+# Python cache files
+__pycache__/
+*.pyc
+# The zip is only a transfer copy; the unzipped model folder is committed instead
+pde3802_pose/models/*.zip
+# Config backups
+*.bak
+# Old Week 9 lab package, not part of this assessment
+pde3802_demo/
