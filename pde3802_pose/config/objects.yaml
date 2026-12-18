@@ -1,0 +1,67 @@
+# PDE3802 Assessment 2 - object configuration (Group 15)
+# All distances in METRES. Edit this file, not the Python code.
+
+parent_frame: camera_optical_frame   # TF parent for every object
+smoothing_alpha: 0.6                 # 1.0 = no smoothing, 0.3 = very smooth (more lag)
+
+camera:
+  device: 0                          # /dev/video0 (USB webcam)
+  width: 640
+  height: 480                        # must match the calibration resolution
+  fps: 15
+  calib_file: /root/ros2_ws/src/pde3802_pose/config/calib.npz
+
+aruco:
+  enabled: true
+  dictionary: DICT_4X4_50
+  marker_length_m: 0.100             # measured black square of our printed markers
+  markers:                           # marker id : TF frame name (must be unique)
+    7: laptop
+    12: book
+
+keypoint_model:
+  enabled: true                      # trained model is in models/
+  path: /root/ros2_ws/src/pde3802_pose/models/best_ncnn_model
+  imgsz: 416                         # same as used for export
+  conf: 0.5                          # object confidence threshold
+  kpt_conf: 0.5                      # keypoint confidence threshold
+  max_reproj_px: 8.0                 # reject poses with a larger re-projection error
+  objects:
+    # Class name exactly as in Roboflow : TF frame + 3D keypoints in the SAME
+    # order as the Roboflow skeleton (k0..k5), object frame, metres.
+
+    # Cereal box 23 x 6.4 x 33 cm. Origin k0 = front-bottom-left corner,
+    # x right along the front, y back through the box, z up. Front = printed brand side.
+    cereal:
+      frame: cereal
+      points:
+        - [0.000, 0.000, 0.000]      # k0 front bottom-left
+        - [0.230, 0.000, 0.000]      # k1 front bottom-right
+        - [0.230, 0.000, 0.330]      # k2 front top-right
+        - [0.000, 0.000, 0.330]      # k3 front top-left
+        - [0.000, 0.064, 0.330]      # k4 back top-left
+        - [0.230, 0.064, 0.330]      # k5 back top-right
+
+    # Mug 7 cm diameter, 9 cm tall, handle sticks out 3 cm (joints at 3 and 8 cm).
+    # Origin = centre of the base, x towards the handle, z up.
+    mug:
+      frame: mug
+      points:
+        - [0.035, 0.000, 0.090]      # k0 rim directly above the handle
+        - [0.035, 0.000, 0.080]      # k1 top handle joint
+        - [0.065, 0.000, 0.055]      # k2 outermost point of the handle
+        - [0.035, 0.000, 0.030]      # k3 bottom handle joint
+        - [0.035, 0.000, 0.000]      # k4 base directly below the handle
+        - [-0.035, 0.000, 0.090]     # k5 rim opposite the handle
+
+    # iPhone 14 Pro Max, no case, 7.76 x 16.07 cm. Seen from the back with the
+    # camera at the top-left: origin k0 = top-left corner, x right, y down.
+    phone:
+      frame: phone
+      points:
+        - [0.000, 0.000, 0.000]      # k0 top-left corner (camera side)
+        - [0.0776, 0.000, 0.000]     # k1 top-right corner
+        - [0.0776, 0.1607, 0.000]    # k2 bottom-right corner
+        - [0.000, 0.1607, 0.000]     # k3 bottom-left corner
+        - [0.045, 0.045, 0.000]      # k4 inner (bottom-right) corner of camera bump
+        - [0.040, 0.080, 0.000]      # k5 centre of the Apple logo
