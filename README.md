@@ -388,7 +388,7 @@ All behaviour is set here, not in code: camera device/resolution and calibration
 
 | **Ore Orekoya** | Raspberry Pi, Docker and ROS 2 setup; camera calibration; ArUco objects, TF frames and RViz configuration; keypoint design and 3D measurements for cereal box, mug and phone; `objects.yaml`; image capture tools; training and deploying the YOLO11n-pose model; repository and README |
 
-| **Terry Leung Chew** | Dataset for training the keypoint model *[Terry: add your details]* |
+| **Terry Leung Chew** | Dataset for training the keypoint model, trained previous models used to test, initialise the raspberry on the computer including both laptops and aided with finding objects such as books, phone and more. Also working adding the bounding boxes and key points on the image datasets.|
 
  
 
